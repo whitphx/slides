@@ -1,6 +1,7 @@
 <!--
 A reproduction of an event ticket page with a check-in QR code, in light mode
-or with a forced dark mode. Not a screenshot of any real site.
+or with a forced dark mode. Not a screenshot of any real site, and the
+`margin` version only illustrates a fixed state: it is not how connpass fixed it.
 -->
 <script setup lang="ts">
 const props = defineProps<{ dark?: boolean; margin?: boolean }>();

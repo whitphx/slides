@@ -64,7 +64,7 @@ plainBackground: true
 
 <div v-click flex="~ col" items-center gap-3>
 <CheckinPage dark />
-<div text-5>🌙 <b>Dark mode</b> <span op70>(browser extension)</span></div>
+<div text-5>🌙 <b>Dark mode</b> <span op70>(Chrome Auto Dark Mode)</span></div>
 </div>
 
 </div>
@@ -79,7 +79,7 @@ This is connpass, a popular event management platform in Japan.
 When you join an event, you get a QR code like this for the check-in.
 
 [click]
-I use a browser extension to force websites into dark mode. One day, I noticed that the QR code for event check-in was no longer readable.
+I use Chrome's Auto Dark Mode. It is an experimental flag that forces every website into dark mode. One day, I noticed that the QR code for event check-in was no longer readable.
 
 The black squares at the edge of the code blend into the dark page.
 The image has no white border of its own. In light mode, the white page did that job.
@@ -177,7 +177,7 @@ plainBackground: true
 
 <div v-click flex="~ col" items-center gap-3>
 <CheckinPage dark margin />
-<div text-5>✅ <b>After</b> <span op70>· white quiet zone</span></div>
+<div text-5>✅ <b>After</b></div>
 </div>
 
 </div>
@@ -186,13 +186,13 @@ plainBackground: true
 Thanks, connpass! 🙏
 </div>
 
-<div absolute bottom-2 right-14 text-4 op50>Reproduction, not a screenshot</div>
+<div absolute top-12 right-14 text-4 op50>Reproduction, not connpass's actual fix</div>
 
 <!--
-So I reported this to connpass, along with a reference to the specification.
+So I reported this to connpass through their contact form.
 
 [click]
-And they fixed it!
+They confirmed the problem, and about three weeks later, they fixed it!
 
 [click]
 End of story.

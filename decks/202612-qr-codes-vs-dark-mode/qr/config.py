@@ -16,7 +16,7 @@ DIAGRAM_URL = "https://www.qrcode.com/en/"
 # quiet zone in exactly this colour, so the code's outer edge disappears into the slide.
 SLIDE_BG = "#121212"
 
-# A typical background that a forced-dark-mode browser extension paints over a white page.
+# An approximation of the dark background that a forced dark mode (such as Chrome's Auto Dark Mode) paints over a white page.
 DARK_PAGE_BG = "#181a1b"
 
 QUIET_ZONE = 4  # modules, for regular QR codes (ISO/IEC 18004)

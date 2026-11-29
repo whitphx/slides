@@ -11,6 +11,7 @@ defaults:
   transition: slide-left
 transition: fade-out
 addons:
+  - fancy-arrow
   - slidev-addon-review-annotations
 layout: default
 plainBackground: true
@@ -64,14 +65,21 @@ plainBackground: true
 <div text-5>☀️ <b>Light mode</b></div>
 </div>
 
-<div v-click flex="~ col" items-center gap-3>
+<div v-click="1" flex="~ col" items-center gap-3 data-id="dark-page">
 <CheckinPage dark />
 <div text-5>🌙 <b>Dark mode</b> <span op70>(Chrome Auto Dark Mode)</span></div>
 </div>
 
 </div>
 
-<div v-click absolute bottom-15 inset-x-0 text-center text-6>
+<div v-click="1">
+<div data-id="edge-note" absolute top-9 right-8 px-3 py-1 rounded-lg border="~ red-400/70" bg-black text-5 text-red-300>
+The edges blend into the page
+</div>
+<FancyArrow from="[data-id=edge-note] @ bottom" to="[data-id=dark-page] img @ (100%, 8%)" color="#f87171" arc="0.25" />
+</div>
+
+<div v-click="2" absolute bottom-15 inset-x-0 text-center text-6>
 connpass has no dark mode. <b text-amber-400>The browser</b> turned it on.
 </div>
 
@@ -157,7 +165,7 @@ on all four sides.
 </style>
 
 <!--
-It turns out that the empty space around a QR code has a name: the quiet zone.
+It turned out that the QR code specification requires an empty margin around the code, and it's called the quiet zone.
 
 Look at the red square. That's one module, the smallest black or white square of the code.
 

@@ -13,6 +13,7 @@
   "dependencies": {
     "@iconify-json/ri": "^1.2.10",
     "@slidev/cli": "^52.19.0",
+    "slidev-addon-fancy-arrow": "^0.16.1",
     "slidev-addon-review-annotations": "workspace:*"
   }
 }

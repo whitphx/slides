@@ -25,8 +25,10 @@ You can find today's slides here. Please take out your phone and scan this QR co
 
 Is it working?
 
-No? Well, that's what my talk is about.
-(If it did work for you, your phone is very forgiving.)
+For most of you, probably not. And that's right: this QR code should NOT scan properly.
+If your phone could read it, your phone is very forgiving.
+
+That's what my talk is about.
 -->
 
 ---
@@ -46,7 +48,7 @@ Yuichi (@whitphx)
 </div>
 
 <!--
-I ran into this exact problem in real life, and it led me down a little rabbit hole.
+Today, I want to give a quick talk about a problem you may run into when you work with QR codes and dark mode.
 -->
 
 ---
@@ -79,8 +81,7 @@ connpass has no dark mode. <b text-amber-400>The browser</b> turned it on.
 </div>
 
 <!--
-This is connpass, a popular event management platform in Japan.
-When you join an event, you get a QR code like this for the check-in.
+When I signed up for an event on connpass, a famous event registration platform in Japan, I got a QR code like this for the check-in.
 
 [click]
 I use Chrome's Auto Dark Mode. It is an experimental flag that forces every website into dark mode. One day, I noticed that the QR code for event check-in was no longer readable.
@@ -89,7 +90,7 @@ The black squares at the edge of the code blend into the dark page.
 The image has no white border of its own. In light mode, the white page did that job.
 
 [click]
-Note that connpass itself has no dark mode. The browser turned it on.
+Note that the platform itself has no dark mode. The browser turned it on.
 On the web, the browser can do this even when the site does not support dark mode.
 
 Why does the background color matter?
@@ -211,7 +212,7 @@ Thanks, connpass! 🙏
 </style>
 
 <!--
-So I reported this to connpass through their contact form.
+So I reported this to the platform through their contact form.
 I asked them to set one CSS property on the QR code: `color-scheme: only light`.
 It tells Chrome's Auto Dark Mode to leave that element in light mode.
 Because the browser can turn on dark mode by itself, a site needs to protect its QR codes like this.

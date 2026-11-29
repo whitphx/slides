@@ -1,0 +1,19 @@
+{
+  "name": "202612-qr-codes-vs-dark-mode",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "slidev build",
+    "dev": "slidev --open",
+    "export": "slidev export",
+    "present": "SLIDEV_REVIEW_ANNOTATIONS=0 slidev --open",
+    "qr:generate": "cd qr && UV_NO_CONFIG=1 uv run generate.py",
+    "qr:verify": "cd qr && UV_NO_CONFIG=1 uv run verify.py"
+  },
+  "dependencies": {
+    "@iconify-json/ri": "^1.2.10",
+    "@slidev/cli": "^52.19.0",
+    "slidev-addon-fancy-arrow": "^0.16.1",
+    "slidev-addon-review-annotations": "workspace:*"
+  }
+}

@@ -198,7 +198,7 @@ plainBackground: true
 Thanks, connpass! 🙏
 </div>
 
-<div absolute top-12 right-14 text-4 op50>Reproduction, not connpass's actual fix</div>
+<div absolute top-12 right-14 text-4 op50>Reproduction, not a screenshot</div>
 
 <style>
 .request {
@@ -218,6 +218,7 @@ Because the browser can turn on dark mode by itself, a site needs to protect its
 
 [click]
 They confirmed the problem, and about three weeks later, they fixed it!
+Today, their QR code has a white quiet zone, four modules wide.
 
 [click]
 End of story.

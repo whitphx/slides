@@ -29,7 +29,7 @@ pnpm qr:verify screenshots/      # decode everything, rewrite qr/RESULTS.md
 | --- | --- | --- |
 | `slides-no-quiet-zone.svg` | 1 | `SLIDES_URL`, 33 x 33 modules, 4-module quiet zone painted in the slide colour `#121212`. Dark modules are `#121212` too, so the edge of the code merges with the slide. |
 | `slides-quiet-zone.svg` | 8 | The same matrix, size and module colours. Only the quiet zone is white. |
-| `checkin-no-margin.svg`, `checkin-with-margin.svg` | 3, 5 | A placeholder check-in URL, without and with a 4-module white margin. A reproduction, not taken from connpass. The "with margin" version illustrates a fixed state, not connpass's actual fix. |
+| `checkin-no-margin.svg`, `checkin-with-margin.svg` | 3, 5 | A placeholder check-in URL, without and with a 4-module white margin. A reproduction, not taken from connpass. The layout loosely follows connpass's ticket page (in English, no branding). connpass's page after the fix draws an inline SVG with a white `<rect>` and a 4-module quiet zone; what exactly the fix changed is not known. |
 | `quiet-zone-diagram.svg` | 4 | The DENSO WAVE URL, with the quiet zone tinted and gridded, and 4-module rulers. |
 | `lib-qrcode.png`, `lib-segno.png`, `lib-pyqrcode.png` | 6 | Each library's PNG output with its default settings. |
 | `svg-path-image.svg`, `svg-path-fill-image.svg` | 7 | `qrcode.make(url, image_factory=SvgPathImage / SvgPathFillImage)`, saved unmodified. |

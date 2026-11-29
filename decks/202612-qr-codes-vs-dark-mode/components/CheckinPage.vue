@@ -1,7 +1,9 @@
 <!--
 A reproduction of an event ticket page with a check-in QR code, in light mode
-or with a forced dark mode. Not a screenshot of any real site, and the
-`margin` version only illustrates a fixed state: it is not how connpass fixed it.
+or with a forced dark mode. Its layout loosely follows connpass's ticket page
+(a "QR code" heading, the code, a link to the guide), in English and without
+any branding. Not a screenshot of any real site, and the `margin` version only
+illustrates a fixed state: it does not claim how connpass fixed it.
 -->
 <script setup lang="ts">
 const props = defineProps<{ dark?: boolean; margin?: boolean }>();
@@ -15,10 +17,13 @@ const props = defineProps<{ dark?: boolean; margin?: boolean }>();
       <span class="dot" /><span class="dot" /><span class="dot" />
     </div>
     <div class="body">
-      <div class="label">🎫 Check-in</div>
-      <!-- 29 modules (+ 8 with the margin), drawn at 6 px per module. The 4-module margin (24 px) is pulled back with a negative margin, so the symbol does not move. -->
-      <img v-if="props.margin" src="/qr/checkin-with-margin.svg" class="qr with-margin" alt="Check-in QR code (reproduction)" data-qr-test>
-      <img v-else src="/qr/checkin-no-margin.svg" class="qr" alt="Check-in QR code (reproduction)" data-qr-test>
+      <div class="heading">QR code <span class="sub">Check in at the venue</span></div>
+      <div class="qr-wrap">
+        <!-- 29 modules (+ 8 with the margin), drawn at 5 px per module. The 4-module margin (20 px) is pulled back with a negative margin, so the symbol does not move. -->
+        <img v-if="props.margin" src="/qr/checkin-with-margin.svg" class="qr with-margin" alt="Check-in QR code (reproduction)" data-qr-test>
+        <img v-else src="/qr/checkin-no-margin.svg" class="qr" alt="Check-in QR code (reproduction)" data-qr-test>
+      </div>
+      <div class="guide">Guide ›</div>
     </div>
   </div>
 </template>
@@ -28,6 +33,8 @@ const props = defineProps<{ dark?: boolean; margin?: boolean }>();
   --bg: #ffffff;
   --fg: #1f2937;
   --bar: #e5e7eb;
+  --rule: #d1d5db;
+  --link: #2563eb;
   background: var(--bg);
   color: var(--fg);
   border-radius: 10px;
@@ -40,6 +47,8 @@ const props = defineProps<{ dark?: boolean; margin?: boolean }>();
   --bg: #181a1b;
   --fg: #e5e7eb;
   --bar: #2a2d2f;
+  --rule: #3f4448;
+  --link: #93c5fd;
 }
 .bar {
   background: var(--bar);
@@ -55,24 +64,41 @@ const props = defineProps<{ dark?: boolean; margin?: boolean }>();
 }
 .body {
   height: 270px;
+  padding: 12px 18px 10px;
   display: flex;
   flex-direction: column;
+}
+.heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--rule);
+}
+.sub {
+  margin-left: 0.5em;
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.6;
+}
+.qr-wrap {
+  flex: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 38px;
-}
-.label {
-  font-size: 1.25rem;
-  font-weight: 600;
 }
 .qr {
-  width: 174px;
-  height: 174px;
+  width: 145px;
+  height: 145px;
   image-rendering: pixelated;
 }
 .qr.with-margin {
-  width: 222px;
-  height: 222px;
-  margin: -24px;
+  width: 185px;
+  height: 185px;
+  margin: -20px;
+}
+.guide {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: var(--link);
 }
 </style>

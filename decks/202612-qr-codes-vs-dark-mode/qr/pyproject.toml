@@ -1,0 +1,18 @@
+[project]
+name = "qr-codes-vs-dark-mode-assets"
+version = "0.0.0"
+description = "Generates and verifies the QR code assets of the 'QR Codes vs. Dark Mode' deck"
+requires-python = ">=3.12"
+dependencies = [
+    "qrcode[pil]",
+    "segno",
+    "PyQRCode",
+    "pypng",
+    "numpy",
+    "pillow",
+    "opencv-python-headless",
+    "zxing-cpp",
+]
+
+[tool.uv]
+package = false

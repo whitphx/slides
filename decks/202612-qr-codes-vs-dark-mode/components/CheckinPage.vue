@@ -4,7 +4,8 @@ or with a forced dark mode. Not a screenshot of any real site.
 -->
 <script setup lang="ts">
 const props = defineProps<{ dark?: boolean; margin?: boolean }>();
-const src = `${import.meta.env.BASE_URL}qr/${props.margin ? "checkin-with-margin.svg" : "checkin-no-margin.svg"}`;
+// The image paths stay static `/qr/...` strings in the template, so the build
+// rewrites them for the deploy base (Slidev's rule for files in `public/`).
 </script>
 
 <template>
@@ -15,7 +16,8 @@ const src = `${import.meta.env.BASE_URL}qr/${props.margin ? "checkin-with-margin
     <div class="body">
       <div class="label">🎫 Check-in</div>
       <!-- 29 modules (+ 8 with the margin), drawn at 6 px per module. The 4-module margin (24 px) is pulled back with a negative margin, so the symbol does not move. -->
-      <img :src="src" :class="['qr', { 'with-margin': props.margin }]" alt="Check-in QR code (reproduction)" data-qr-test>
+      <img v-if="props.margin" src="/qr/checkin-with-margin.svg" class="qr with-margin" alt="Check-in QR code (reproduction)" data-qr-test>
+      <img v-else src="/qr/checkin-no-margin.svg" class="qr" alt="Check-in QR code (reproduction)" data-qr-test>
     </div>
   </div>
 </template>

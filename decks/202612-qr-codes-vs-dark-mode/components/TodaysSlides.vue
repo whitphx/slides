@@ -7,13 +7,15 @@ the slide's own background colour (`fixed` false) or in white (`fixed` true).
 See qr/generate.py.
 -->
 <script setup lang="ts">
-const props = defineProps<{ fixed?: boolean }>();
-const src = `${import.meta.env.BASE_URL}qr/${props.fixed ? "slides-quiet-zone.svg" : "slides-no-quiet-zone.svg"}`;
+// The image paths stay static `/qr/...` strings in the template, so the build
+// rewrites them for the deploy base (Slidev's rule for files in `public/`).
+defineProps<{ fixed?: boolean }>();
 </script>
 
 <template>
   <div class="todays-slides">
-    <img :src="src" class="qr" alt="QR code linking to these slides" data-qr-test>
+    <img v-if="fixed" src="/qr/slides-quiet-zone.svg" class="qr" alt="QR code linking to these slides" data-qr-test>
+    <img v-else src="/qr/slides-no-quiet-zone.svg" class="qr" alt="QR code linking to these slides" data-qr-test>
     <div class="text">
       <div class="heading">Today's slides</div>
       <div class="cta">Scan me! 📱</div>

@@ -69,6 +69,10 @@ plainBackground: true
 
 </div>
 
+<div v-click absolute bottom-15 inset-x-0 text-center text-6>
+connpass has no dark mode. <b text-amber-400>The browser</b> turned it on.
+</div>
+
 <div absolute bottom-5 inset-x-14 flex justify-between items-end>
 <div text-5><b>connpass</b> <span op70>· an event management platform in Japan</span></div>
 <div text-4 op50>Reproduction, not a screenshot</div>
@@ -83,6 +87,10 @@ I use Chrome's Auto Dark Mode. It is an experimental flag that forces every webs
 
 The black squares at the edge of the code blend into the dark page.
 The image has no white border of its own. In light mode, the white page did that job.
+
+[click]
+Note that connpass itself has no dark mode. The browser turned it on.
+On the web, the browser can do this even when the site does not support dark mode.
 
 Why does the background color matter?
 -->
@@ -166,14 +174,18 @@ plainBackground: true
 
 # Bug reported. Bug fixed.
 
-<div flex justify-center items-center gap-10>
+<div flex justify-center items-center gap-5>
 
 <div flex="~ col" items-center gap-3>
 <CheckinPage dark />
 <div text-5>❌ <b>Before</b></div>
 </div>
 
+<div w-50 flex="~ col" items-center gap-2 -mt-10>
+<div text-4 op80>📨 My request:</div>
+<div class="request" font-mono text-4>color-scheme:<br>only light</div>
 <div text-5xl op60>→</div>
+</div>
 
 <div v-click flex="~ col" items-center gap-3>
 <CheckinPage dark margin />
@@ -188,8 +200,21 @@ Thanks, connpass! 🙏
 
 <div absolute top-12 right-14 text-4 op50>Reproduction, not connpass's actual fix</div>
 
+<style>
+.request {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fbbf24;
+  color: #fde68a;
+  line-height: 1.4;
+}
+</style>
+
 <!--
 So I reported this to connpass through their contact form.
+I asked them to set one CSS property on the QR code: `color-scheme: only light`.
+It tells Chrome's Auto Dark Mode to leave that element in light mode.
+Because the browser can turn on dark mode by itself, a site needs to protect its QR codes like this.
 
 [click]
 They confirmed the problem, and about three weeks later, they fixed it!

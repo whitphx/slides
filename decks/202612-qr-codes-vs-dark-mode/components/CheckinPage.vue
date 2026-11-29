@@ -54,7 +54,7 @@ const props = defineProps<{ dark?: boolean; margin?: boolean }>();
   background: #9ca3af;
 }
 .body {
-  height: 300px;
+  height: 270px;
   display: flex;
   flex-direction: column;
   align-items: center;
